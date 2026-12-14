@@ -1,0 +1,35 @@
+{
+  "name": "synthetiq-player-kit",
+  "version": "0.1.0",
+  "description": "Headless Synthetiq module runtime for the browser",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "docs",
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dist/*": "./dist/*"
+  },
+  "scripts": {
+    "build": "vite build && tsc --emitDeclarationOnly",
+    "test": "npm run build && node tests/browser.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "fflate": "0.8.4",
+    "quickjs-emscripten-core": "0.32.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
